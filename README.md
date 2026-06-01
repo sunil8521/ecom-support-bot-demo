@@ -91,7 +91,6 @@ Create `server/.env`:
 PORT=3000
 DB=mongodb+srv://<your-mongodb-uri>
 GOOGLE_API_KEY=<your-gemini-api-key>
-NODE_ENV=development
 CLIENT=http://localhost:5173
 ```
 
