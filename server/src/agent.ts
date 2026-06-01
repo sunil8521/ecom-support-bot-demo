@@ -13,7 +13,7 @@ let store: any;
 
 // ── TOOL 1: Search Products ──
 const searchProducts = tool(
-    async ({ query }) => {
+    async ({ query }: { query: string }) => {
         try {
             const products = await Product.find({
                 $or: [
@@ -42,7 +42,7 @@ const searchProducts = tool(
     
 // ── TOOL 2: Check Order Status ──
 const checkOrderStatus = tool(
-    async ({ email }) => {
+    async ({ email }: { email: string }) => {
         try {
             const orders = await Order.find({ userMail: email.toLowerCase() })
                 .populate("productId")
@@ -69,7 +69,7 @@ const checkOrderStatus = tool(
 
 // ── TOOL 3: Cancel Order ──
 const cancelOrder = tool(
-    async ({ orderId }) => {
+    async ({ orderId }: { orderId: string }) => {
         try {
             const order = await Order.findById(orderId).populate("productId");
             if (!order) return "Order not found. Please check the order ID.";
