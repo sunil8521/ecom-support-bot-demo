@@ -94,9 +94,9 @@ const cancelOrder = tool(
     }
 );
 
-// ── TOOL 4: Place Order ──
+// ── TOOL 4: Place Order ──n
 const placeOrder = tool(
-    async ({ email, productName, quantity, payment }) => {
+    async ({ email, productName, quantity, payment }: { email: string; productName: string; quantity?: number; payment?: "cod" | "online" }) => {
         try {
             // Find the product by name
             const product = await Product.findOne({
@@ -105,16 +105,19 @@ const placeOrder = tool(
 
             if (!product) return `Product "${productName}" not found. Please search for products first.`;
 
+            const qty = quantity ?? 1;
+            const pay = payment ?? "cod";
+
             const order = await Order.create({
                 productId: product._id,
                 userMail: email.toLowerCase(),
-                quantity: quantity || 1,
-                payment: payment || "cod",
-                status: "Pending"
+                quantity: qty,
+                payment: pay,
+                status: "Pending" as const
             });
 
-            const total = product.price * (quantity || 1);
-            return `✅ Order placed successfully!\n📦 Product: ${product.name}\n🔢 Quantity: ${quantity || 1}\n💰 Total: ₹${total.toLocaleString("en-IN")}\n💳 Payment: ${payment?.toUpperCase() || "COD"}\n📋 Order ID: ${order._id}\n📊 Status: Pending`;
+            const total = product.price * qty;
+            return `✅ Order placed successfully!\n📦 Product: ${product.name}\n🔢 Quantity: ${qty}\n💰 Total: ₹${total.toLocaleString("en-IN")}\n💳 Payment: ${pay.toUpperCase()}\n📋 Order ID: ${order._id}\n📊 Status: Pending`;
         } catch (err: any) {
             return `Failed to place order: ${err.message}`;
         }
