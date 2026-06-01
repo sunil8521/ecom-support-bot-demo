@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@theme {
+    --font-inter: "Inter", sans-serif;
+    --color-primary: #6c5ce7;
+    --color-primary-dark: #5a4bd1;
+    --color-accent: #00cec9;
+    --color-dark: #0a0a1a;
+    --color-dark-card: #12122a;
+    --color-dark-surface: #1a1a3e;
+    --color-dark-border: #2d2d5e;
+    --color-danger: #e74c3c;
+    --color-success: #00b894;
+    --color-warning: #fdcb6e;
+    --color-text: #e8e8f0;
+    --color-text-muted: #8888aa;
+}
+
+body {
+    font-family: var(--font-inter);
+    background-color: var(--color-dark);
+    color: var(--color-text);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-dark); }
+::-webkit-scrollbar-thumb { background: var(--color-dark-border); border-radius: 3px; }
